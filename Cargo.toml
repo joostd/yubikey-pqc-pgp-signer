@@ -1,0 +1,18 @@
+[package]
+name = "yubikey-pgp-signer"
+version = "0.1.0"
+edition = "2021"
+description = "RFC 9980 ML-DSA-65+Ed25519 signatures with both halves on a YubiKey PIV applet"
+
+[dependencies]
+# ML-DSA is only implemented by the crypto-rust backend; the default
+# crypto-nettle backend returns UnsupportedPublicKeyAlgorithm for alg 30.
+# crypto-rust is explicitly 'not considered production ready' upstream,
+# hence allow-experimental-crypto. Fine for a spike; note it for anything real.
+sequoia-openpgp = { version = "2.5.1", default-features = false, features = ["crypto-rust", "allow-experimental-crypto", "allow-variable-time-crypto"] }
+libloading = "0.8"
+anyhow = "1"
+
+[[bin]]
+name = "yk-pgp-sign"
+path = "src/main.rs"
